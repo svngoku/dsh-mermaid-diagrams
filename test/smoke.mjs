@@ -238,6 +238,20 @@ function harness(validate = async () => true) {
   assert.equal(fitZoom({ width: 0, height: 0 }, 1000, 800), 1);
 }
 
+{
+  // Rendering gate: a keyword alone is not a diagram, real content is.
+  const { isValidDiagram, diagramType } = await import('../src/renderer.js');
+  for (const source of ['info', 'graph', 'packet', 'treemap', 'architecture-beta', 'block of text', 'const x = 1']) {
+    assert.equal(isValidDiagram(source), false, `${JSON.stringify(source)} must not render`);
+  }
+  const examples = ['architecture.mmd', 'flowchart.mmd', 'wardley-map.mmd', 'sequence-auth.mmd', 'er-schema.mmd'];
+  for (const file of examples) {
+    const source = await readFile(resolve(root, '../examples', file), 'utf8');
+    assert.equal(isValidDiagram(source), true, `${file} must render`);
+    assert.notEqual(diagramType(source), '', `${file} must have a type`);
+  }
+}
+
 //#endregion
 
 //#region built bundle

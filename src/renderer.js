@@ -33,11 +33,15 @@ export function renderDiagram(source, fontFamily = '') {
 
 /**
  * Whether a source is complete, valid, supported diagram text. A half-streamed
- * block fails to parse, so it stays plain code until it is whole.
+ * block fails to parse, so it stays plain code until it is whole. A block that
+ * is only a keyword (`info`, `graph`, `packet`) parses too but draws an empty
+ * card, so a diagram needs at least one more non-blank line.
  * @param {string} source - Code read from a block.
- * @returns {boolean} True when it parses.
+ * @returns {boolean} True when it parses and carries content.
  */
 export function isValidDiagram(source) {
+  const body = source.split('\n').filter((line) => line.trim() !== '' && !line.trim().startsWith('%%'));
+  if (body.length < 2) return false;
   try {
     parse(source);
     return true;
