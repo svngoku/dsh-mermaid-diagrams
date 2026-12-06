@@ -1,0 +1,9 @@
+flowchart TD
+  Q{Feature behind a flag?}
+  Q -- Yes --> A[Ship to 5% of users]
+  Q -- No --> B[Keep on the main branch]
+  A --> C{Error rate under 1%?}
+  C -- Yes --> D[Raise to 100%]
+  C -- No --> E[Roll back]
+  D --> F[Remove the flag]
+  E --> B

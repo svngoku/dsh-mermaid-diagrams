@@ -1,0 +1,16 @@
+classDiagram
+  class Repository {
+    +list(filter) Task[]
+    +save(task) void
+  }
+  class Task {
+    +string id
+    +string title
+    +complete() void
+  }
+  class Service {
+    +create(input) Task
+    +completeTask(id) void
+  }
+  Service --> Repository : uses
+  Repository --> Task : stores

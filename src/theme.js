@@ -58,6 +58,9 @@ const SCOPES = ['.mmd-card', '.mmd-lb-panel'];
 export const THEME_CSS = `
 ${SCOPES.map((scope) => scope).join(', ')} {${LIGHT}}
 ${SCOPES.map((scope) => scope + '[data-scheme="dark"]').join(', ')} {${DARK}}
+/* Pele styles Gantt task bars with the accent, which Mermaid draws in a strong color. */
+.mmd-card .pele-gantt .pele-task rect, .mmd-lb-panel .pele-gantt .pele-task rect { fill: var(--pele-muted); stroke: var(--pele-muted); }
+
 /* The viewer panel supplies its own surface, so the diagram draws on it directly. */
 .mmd-lb-panel { --pele-bg: transparent; }
 `;

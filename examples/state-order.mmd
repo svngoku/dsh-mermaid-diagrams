@@ -1,0 +1,9 @@
+stateDiagram-v2
+  [*] --> Draft
+  Draft --> Submitted: submit
+  Submitted --> Paid: payment captured
+  Submitted --> Cancelled: cancel
+  Paid --> Shipped: dispatch
+  Shipped --> Delivered: carrier confirms
+  Delivered --> [*]
+  Cancelled --> [*]

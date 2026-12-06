@@ -1,0 +1,7 @@
+architecture-beta
+  group api(cloud)[API]
+  service gateway(server)[Gateway] in api
+  service workers(server)[Workers] in api
+  service db(database)[Database] in api
+  gateway:R --> L:workers
+  workers:R --> L:db

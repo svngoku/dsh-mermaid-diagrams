@@ -1,0 +1,11 @@
+erDiagram
+  USER ||--o{ PROJECT : owns
+  PROJECT ||--o{ TASK : contains
+  USER ||--o{ COMMENT : writes
+  TASK ||--o{ COMMENT : receives
+  PROJECT { string id PK
+    string name
+    string user_id FK }
+  TASK { string id PK
+    string title
+    string status }

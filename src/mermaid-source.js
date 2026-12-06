@@ -8,6 +8,8 @@ const OPEN_FENCE = /^\s{0,3}(`{3,}|~{3,})\s*(.*)$/;
 /** First-line patterns for the diagram types Mermaid can render. */
 const TYPE_KEYS = [
   [/^(flowchart|graph)(\s+(TB|TD|BT|RL|LR))?\s*$/i, 'flowchart'],
+  [/^swimlane(-beta)?(\s+(TB|TD|BT|RL|LR))?\s*$/i, 'swimlane'],
+  [/^agentflow(-beta)?(\s+(TB|TD|BT|RL|LR))?\s*$/i, 'agentflow'],
   [/^sequenceDiagram\b/i, 'sequence'],
   [/^classDiagram(-v2)?\b/i, 'class'],
   [/^stateDiagram(-v2)?\b/i, 'state'],
@@ -21,13 +23,22 @@ const TYPE_KEYS = [
   [/^sankey(-beta)?\b/i, 'sankey'],
   [/^xychart(-beta)?\b/i, 'xy'],
   [/^block(-beta)?\s*$/i, 'block'],
-  [/^architecture(-beta)?\s*$/i, 'architecture'],
+  [/^architecture(-beta)\s*$/i, 'architecture'],
   [/^gitGraph\b/i, 'git'],
   [/^C4(Context|Container|Component|Dynamic|Deployment)\b/i, 'c4'],
   [/^requirementDiagram\b/i, 'requirement'],
   [/^packet(-beta)?\s*$/i, 'packet'],
   [/^kanban\s*$/i, 'kanban'],
   [/^radar(-beta)?\s*$/i, 'radar'],
+  [/^treemap(-beta)?\s*$/i, 'treemap'],
+  [/^treeView(-beta)?\s*$/i, 'treeView'],
+  [/^venn(-beta)?\s*$/i, 'venn'],
+  [/^usecase(-beta)?\s*$/i, 'usecase'],
+  [/^wardley(-beta)?\b/i, 'wardley'],
+  [/^cynefin(-beta)?\s*$/i, 'cynefin'],
+  [/^ishikawa(-beta)?\s*$/i, 'ishikawa'],
+  [/^eventmodeling\b/i, 'eventmodeling'],
+  [/^railroad(-(ebnf|abnf|peg))?(-beta)?\s*$/i, 'railroad'],
 ];
 
 /**

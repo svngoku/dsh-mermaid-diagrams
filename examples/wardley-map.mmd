@@ -1,0 +1,18 @@
+wardley-beta
+title Tea Shops' Value Chain
+
+anchor Business [0.95, 0.63]
+component Cup of Tea [0.79, 0.61]
+component Tea [0.63, 0.81]
+component Water [0.38, 0.89]
+component Kettle [0.43, 0.35]
+component Power [0.1, 0.7]
+
+Business -> Cup of Tea
+Cup of Tea -> Tea
+Cup of Tea -> Water
+Cup of Tea -> Kettle
+Kettle -> Power
+
+evolve Kettle 0.62
+evolve Power 0.89

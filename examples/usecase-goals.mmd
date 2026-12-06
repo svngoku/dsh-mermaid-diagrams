@@ -1,0 +1,11 @@
+usecase-beta
+direction LR
+actor Customer
+actor Support
+systemBoundary Storefront
+  Browse("Browse catalog")
+  Checkout("Checkout")
+end
+Customer --> Browse
+Customer --> Checkout
+Support --> Checkout

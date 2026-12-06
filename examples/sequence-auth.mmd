@@ -1,0 +1,15 @@
+sequenceDiagram
+  participant U as User
+  participant W as Web app
+  participant A as Auth service
+  participant D as Database
+  U->>W: Sign in
+  W->>A: Verify credentials
+  A->>D: Load account
+  D-->>A: Account row
+  A-->>W: Session token
+  W-->>U: Signed in
+  alt Token expired
+    W->>A: Refresh token
+    A-->>W: New token
+  end

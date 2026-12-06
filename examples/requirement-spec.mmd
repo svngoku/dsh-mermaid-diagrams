@@ -1,0 +1,11 @@
+requirementDiagram
+  requirement save_draft {
+    id: 1
+    text: A draft is saved locally
+    risk: medium
+    verifymethod: test
+  }
+  element editor {
+    type: module
+  }
+  editor - satisfies -> save_draft

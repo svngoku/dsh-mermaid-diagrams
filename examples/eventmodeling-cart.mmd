@@ -1,0 +1,12 @@
+eventmodeling
+tf 01 ui CartUI
+tf 02 cmd AddItem [[AddItem01]]
+tf 03 evt ItemAdded [[ItemAdded]]
+data AddItem01 {
+  description: 'john'
+  price: 20.4
+}
+data ItemAdded {
+  description: string
+  price: number
+}
