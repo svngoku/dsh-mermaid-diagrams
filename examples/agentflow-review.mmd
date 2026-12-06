@@ -1,0 +1,14 @@
+agentflow-beta TB
+  flow reviewer["Review Agent"]
+    changes["Gather changes"]@{ shape: input }
+    analyze["Analyze the diff"]@{ shape: task }
+    lint["run_linter"]@{ shape: tool }
+    guide["House style"]@{ shape: refdoc }
+    ok["Clean?"]@{ shape: decision }
+    fix["Apply fixes"]@{ shape: task }
+
+    changes --> analyze --> lint --> ok
+    ok -- yes --> review["Post review comment"]@{ shape: action }
+    ok -- no --> fix --> analyze
+    analyze -.- guide
+  end

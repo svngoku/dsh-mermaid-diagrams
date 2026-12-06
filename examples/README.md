@@ -1,6 +1,6 @@
 # Examples
 
-Thirty diagram recipes, grouped by what you are trying to explain. Copy any block into a
+Thirty-two diagram recipes, grouped by what you are trying to explain. Copy any block into a
 chat reply inside a ```` ```mermaid ```` fence and it renders in place. Every image below
 was rendered by this plugin from the `.mmd` file of the same name in this folder, so what
 you see is what the plugin draws.
@@ -11,6 +11,7 @@ name in this folder holds the same text, ready to copy.
 ## Contents
 
 - [Understand a system](#understand-a-system)
+- [Agents and automation](#agents-and-automation)
 - [Model data and code](#model-data-and-code)
 - [Plan and track work](#plan-and-track-work)
 - [Weigh options and explain a decision](#weigh-options-and-explain-a-decision)
@@ -152,6 +153,60 @@ flowchart TD
   C -- No --> E[Roll back]
   D --> F[Remove the flag]
   E --> B
+```
+
+## Agents and automation
+
+Who is doing the work, which tools they call, and where a human still decides.
+
+### agentflow review
+
+One agent with a loop: gather, analyse, lint, and either post the review or fix and try again. `shape` names the kind of step (input, task, tool, decision, action, refdoc), so a reader sees where an LLM call, a tool call and a branch sit.
+
+![agentflow-review](../docs/images/examples/agentflow-review.png)
+
+```text
+agentflow-beta TB
+  flow reviewer["Review Agent"]
+    changes["Gather changes"]@{ shape: input }
+    analyze["Analyze the diff"]@{ shape: task }
+    lint["run_linter"]@{ shape: tool }
+    guide["House style"]@{ shape: refdoc }
+    ok["Clean?"]@{ shape: decision }
+    fix["Apply fixes"]@{ shape: task }
+
+    changes --> analyze --> lint --> ok
+    ok -- yes --> review["Post review comment"]@{ shape: action }
+    ok -- no --> fix --> analyze
+    analyze -.- guide
+  end
+```
+
+### agentflow release
+
+Work passing between two agents, with a tool and a reference document attached to the drafting step, and a decision gating the publish.
+
+![agentflow-release](../docs/images/examples/agentflow-release.png)
+
+```text
+agentflow-beta TB
+  brief["Release brief"]@{ shape: input }
+  flow writer["Drafting Agent"]
+    draft["Draft the notes"]@{ shape: task }
+    lookup["changelog_search"]@{ shape: tool }
+    guide["Tone of voice"]@{ shape: refdoc }
+    draft --> lookup
+    draft -.- guide
+  end
+  flow reviewer["Review Agent"]
+    check["Check the claims"]@{ shape: task }
+    accurate["Accurate?"]@{ shape: decision }
+    check --> accurate
+  end
+  publish["Publish"]@{ shape: action }
+  brief --> writer
+  writer --> reviewer
+  accurate --> publish
 ```
 
 ## Model data and code
@@ -603,9 +658,11 @@ flowchart TD
 
 ## Notes
 
-- Pele, the renderer, supports these types and a few more (`packet`, `railroad`, `agentflow`);
+- Pele, the renderer, supports these types and a few more (`packet`, `railroad`);
   the full list is on [pele.run/examples](https://pele.run/examples).
 - `-beta` suffixes are part of the syntax: `wardley-beta`, `cynefin-beta`, `venn-beta`,
-  `treemap-beta`, `treeView-beta`, `usecase-beta`, `swimlane-beta`, `ishikawa-beta`.
+  `treemap-beta`, `treeView-beta`, `usecase-beta`, `swimlane-beta`, `ishikawa-beta`,
+  `agentflow-beta`.
 - Colors come from CSS variables, so every diagram follows the light or dark theme.
   Semantic color is dropped on purpose: shapes, labels and weights carry the meaning.
+- A diagram taller than 640px scrolls inside its card; **Expand** shows it whole.

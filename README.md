@@ -31,14 +31,15 @@ plugin restores every block.
   fit). Also `Esc` to close, `+` / `-` / `0` keys, Ctrl/Cmd+wheel to zoom, drag to pan.
 - Renders thirty-odd diagram types, including the ones Mermaid added lately:
   `architecture-beta`, `wardley-beta`, `cynefin-beta`, `venn-beta`, `treemap-beta`,
-  `eventmodeling`, `swimlane-beta`, `ishikawa-beta`, `usecase-beta`, `treeView-beta`.
+  `eventmodeling`, `swimlane-beta`, `ishikawa-beta`, `usecase-beta`, `treeView-beta`,
+  `agentflow-beta`.
 - 40-entry SVG cache keyed by source and color scheme.
 
 English and French copy is registered through the Client locale service.
 
 ## Examples
 
-[`examples/`](./examples) holds thirty ready-to-copy diagrams, each with the image
+[`examples/`](./examples) holds thirty-two ready-to-copy diagrams, each with the image
 this plugin rendered from it, grouped by what you are trying to explain. Paste any
 one into a chat reply inside a ```` ```mermaid ```` fence and it renders in place.
 
@@ -46,6 +47,7 @@ one into a chat reply inside a ```` ```mermaid ```` fence and it renders in plac
 | --- | --- |
 | How a system fits together | `architecture-beta`, `C4Context`, `sequenceDiagram`, `swimlane-beta`, `eventmodeling` |
 | The data and the code | `erDiagram`, `classDiagram`, `stateDiagram-v2`, `treeView-beta`, `treemap-beta` |
+| Agents and automation | `agentflow-beta` |
 | Work, ownership and timing | `gantt`, `kanban`, `timeline`, `mindmap`, `gitGraph` |
 | A decision or a trade-off | `quadrantChart`, `wardley-beta`, `cynefin-beta`, `venn-beta`, `requirementDiagram`, `ishikawa-beta` |
 | Results and journeys | `pie`, `sankey-beta`, `xychart-beta`, `radar-beta`, `journey`, `usecase-beta` |
