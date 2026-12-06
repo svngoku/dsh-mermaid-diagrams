@@ -58,6 +58,8 @@ const SCOPES = ['.mmd-card', '.mmd-lb-panel'];
 export const THEME_CSS = `
 ${SCOPES.map((scope) => scope).join(', ')} {${LIGHT}}
 ${SCOPES.map((scope) => scope + '[data-scheme="dark"]').join(', ')} {${DARK}}
+/* Treemap labels are white, so leaves need one mid gray rather than eight shades. */
+.mmd-card .pele-treemap .pele-leaf rect, .mmd-lb-panel .pele-treemap .pele-leaf rect { fill: var(--pele-muted); }
 /* Pele styles Gantt task bars with the accent, which Mermaid draws in a strong color. */
 .mmd-card .pele-gantt .pele-task rect, .mmd-lb-panel .pele-gantt .pele-task rect { fill: var(--pele-muted); stroke: var(--pele-muted); }
 

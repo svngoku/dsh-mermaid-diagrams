@@ -197,6 +197,8 @@ but found: '${Gt(Be)}'`);(Ur[it[Be]]&Of)!==0;)Be++;return cr.slice(er[e],hr[Be-1
 `,Zy=[".mmd-card",".mmd-lb-panel"],Qy=`
 ${Zy.map(e=>e).join(", ")} {${Y5}}
 ${Zy.map(e=>e+'[data-scheme="dark"]').join(", ")} {${q5}}
+/* Treemap labels are white, so leaves need one mid gray rather than eight shades. */
+.mmd-card .pele-treemap .pele-leaf rect, .mmd-lb-panel .pele-treemap .pele-leaf rect { fill: var(--pele-muted); }
 /* Pele styles Gantt task bars with the accent, which Mermaid draws in a strong color. */
 .mmd-card .pele-gantt .pele-task rect, .mmd-lb-panel .pele-gantt .pele-task rect { fill: var(--pele-muted); stroke: var(--pele-muted); }
 
